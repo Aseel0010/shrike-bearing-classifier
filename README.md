@@ -32,6 +32,27 @@ flowchart TD
 
 The host writes 0x70 to start and polls 0x80 for valid. It reads the scores at 0x81–0x88 before starting another inference. The target samples CS and MOSI through two registers and detects SCK edges with three. [SPI and compute state machines](rtl/spi_target.v) · [Host transaction](board/validate_features.py)
 
+### SPI timing on the first inference
+
+![Simulation of the synchronized start and completion of one inference](docs/spi.svg)
+
+**VERIFIED in RTL simulation.** These are two 320 ns excerpts of one transaction. On the final rising SCK edge the host finishes sending the frame. The synchronized edge detector then asserts start; the next core clock enters the busy state. At completion the core pulses done and the SPI controller registers valid one clock later. Absolute simulation timestamps show the gap between the excerpts. The testbench supplies a 40 ns core period.
+
+Recreate the figure from the repository root with Icarus Verilog and Python 3:
+
+```bash
+(cd tb && iverilog -g2012 -s board_regression -s spi_trace -o /tmp/shrike-observe ../rtl/*.v board_tb.v spi_trace.v && vvp /tmp/shrike-observe +limit=1 > /tmp/shrike.trace)
+python3 tb/render_trace.py /tmp/shrike.trace docs/spi.svg
+```
+
+### Debugging a score offset on the INT8 board build
+
+**VERIFIED.** A board inference returned 1686 and −1558 where the reference expected 1686 and −1686. Parameter RAM readback passed. Forcing a carry fault in simulation reproduced 17 measured diagnostic cases, including the 128-count offset. Ordinary gate simulation passed. [Simulation transcript](evidence/carry-simulation.log)
+
+**VERIFIED.** At carry instance 38 the control netlist connected both DI[0] and S[0] to net 306. With the carry mux equation `CO = S ? CI : DI`, tying DI to zero preserves the truth table: when S is zero the original DI is already zero; when S is one the mux selects CI. After that change the checker warning for net 306 disappeared and three bitstream bytes each changed by one bit. The candidate passed 40/40 on the board. [Controlled comparison](evidence/comparison.txt) · [Thonny output](evidence/carry-trial.png)
+
+**UNKNOWN.** The bit-level electrical mechanism remains unresolved. A one-primitive reproducer probed across the carry truth table or a vendor decode of those configuration bits would distinguish the proposed fault from other mechanisms.
+
 ### What passed
 
 | Experiment | Observation | Evidence |
@@ -57,3 +78,5 @@ Expected: RAM readback and 480 reference score pairs pass for the included Phase
 **Benchmark** — The [captured MicroPython run](evidence/micropython-benchmark.png) compares the earlier carryfix image against interpreted CPU inference. The [native C benchmark](bench/main.c) uses Phase 14 parameters. Configure the FPGA with p11_fp16.bin, enter the RP2040 bootloader with machine.bootloader(), copy bench/shrike_benchmark_ram.uf2 onto RPI-RP2 with power maintained, close Thonny and run python3 bench/capture.py on Linux with pyserial installed. The program checks both scores before reporting results. A normal power cycle returns to MicroPython. Native timings require a board transcript.
 
 Recorded data originates from the [Paderborn Bearing DataCenter](https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter). The board fixture contains precomputed features and expected scores.
+
+[Capture the Phase 14 board and native C benchmark transcripts](docs/board-capture.md)

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 456" style="background:white;font:14px monospace">
+<text x="8" y="24">16th SCK edge and synchronized start | 3092740 to 3093060 ns</text>
+<text x="8" y="46">clk</text><path d="M 90 36 H 130 V 46 H 170 V 36 H 210 V 46 H 250 V 36 H 290 V 46 H 330 V 36 H 370 V 46 H 410 V 36 H 450 V 46 H 490 V 36 H 530 V 46 H 570 V 36 H 610 V 46 H 650 V 36 H 690 V 46 H 730 V 36 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="66">CS_n</text><path d="M 90 66 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="86">SCK</text><path d="M 90 86 H 210 V 76 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="106">MOSI</text><path d="M 90 106 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="126">start</text><path d="M 90 126 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="146">busy</text><path d="M 90 146 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="166">done</text><path d="M 90 166 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="186">valid</text><path d="M 90 186 H 730" stroke="#225775" fill="none"/>
+<text x="75" y="214">3092740</text>
+<text x="235" y="214">3092820</text>
+<text x="395" y="214">3092900</text>
+<text x="555" y="214">3092980</text>
+<text x="715" y="214">3093060</text>
+<text x="8" y="249">Completion and score availability | 3104380 to 3104700 ns</text>
+<text x="8" y="271">clk</text><path d="M 90 261 H 130 V 271 H 170 V 261 H 210 V 271 H 250 V 261 H 290 V 271 H 330 V 261 H 370 V 271 H 410 V 261 H 450 V 271 H 490 V 261 H 530 V 271 H 570 V 261 H 610 V 271 H 650 V 261 H 690 V 271 H 730 V 261 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="291">CS_n</text><path d="M 90 281 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="311">SCK</text><path d="M 90 311 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="331">MOSI</text><path d="M 90 331 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="351">start</text><path d="M 90 351 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="371">busy</text><path d="M 90 361 H 330 V 371 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="391">done</text><path d="M 90 391 H 330 V 381 H 410 V 391 H 730" stroke="#225775" fill="none"/>
+<text x="8" y="411">valid</text><path d="M 90 411 H 410 V 401 H 730" stroke="#225775" fill="none"/>
+<text x="75" y="439">3104380</text>
+<text x="235" y="439">3104460</text>
+<text x="395" y="439">3104540</text>
+<text x="555" y="439">3104620</text>
+<text x="715" y="439">3104700</text>
+</svg>

@@ -1,0 +1,34 @@
+Running rtl
+PASS 24 board diagnostic cases
+PASS 4 signed lanes, tie and saturation
+PASS 10 exported model cases
+/home/aseel-shirgaonkar/timepass/phase5/board_regression.v:142: $finish called at 15310800000 (1ps)
+Running gate
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+PASS 24 board diagnostic cases
+PASS 4 signed lanes, tie and saturation
+PASS 10 exported model cases
+/home/aseel-shirgaonkar/timepass/phase5/board_regression.v:142: $finish called at 15310800000 (1ps)
+Running fault
+zero-weight accumulator 0
+zero-weight accumulator 32
+zero-weight accumulator 64
+zero-weight accumulator 96
+zero-weight accumulator 128
+REPRODUCED 17 measured diagnostic cases with injected fault
+REPRODUCED first board scores [1686, -1558] with injected fault
+/home/aseel-shirgaonkar/timepass/phase5/board_regression.v:142: $finish called at 8524800000 (1ps)
+Running candidate
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+zero-weight accumulator 0
+PASS 24 board diagnostic cases
+PASS 4 signed lanes, tie and saturation
+PASS 10 exported model cases
+/home/aseel-shirgaonkar/timepass/phase5/board_regression.v:142: $finish called at 15310800000 (1ps)
