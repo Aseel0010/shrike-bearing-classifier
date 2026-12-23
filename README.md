@@ -59,7 +59,7 @@ python3 tb/render_trace.py /tmp/shrike.trace docs/spi.svg
 |---|---|---|
 | Carry investigation, earlier INT8 build | Corrected candidate passed 40/40 diagnostics. Instance 38 changed one carry input and the two images differed in three bits. The physical cause remains open. | [Board output](evidence/carry-trial.png) · [Netlist comparison](evidence/comparison.txt) |
 | Frozen precision comparison | Both builds matched their own reference scores on 240/240 recordings. Both classified 144/240 correctly. | [First run](evidence/frozen-test-a.png) · [Second run](evidence/frozen-test-b.png) |
-| Phase 14 diagnostic panel | 177/240 correct. Healthy K006 contributed 14 false alarms in 80 recordings. | [Validator](board/validate_features.py) · [Model confusion matrix](model/model.json) |
+| Phase 14 diagnostic panel | Board matched both reference scores and class on 240/240 recordings. 177/240 labels correct (73.75%). Healthy K006 contributed 14 false alarms in 80 recordings. | [Thonny run and SHA-256 hashes](evidence/phase14-board.png) · [Validator](board/validate_features.py) · [Model confusion matrix](model/model.json) |
 | Later fault panels | Phase 14 detected 223/240 and 135/238 faults. Both evaluations reused healthy control K006. Generalization varies by specimen. | [First panel](evidence/phase15.csv) · [Second panel](evidence/phase16.csv) |
 | Phase 11 implementation | 80 logic RBBs; vendor reports 58% utilization. Typical-corner achievable frequency 57.277 MHz; tool auto constraint 2 ns. Intended core clock 25 MHz. All-corner closure remains unverified. | [Placement](evidence/PNR_PLACER_RESOURCE.log) · [Timing](evidence/PNR_TIMING.log) |
 
