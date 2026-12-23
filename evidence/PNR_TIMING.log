@@ -1,0 +1,200 @@
+Timing Summary
+==============
+
+   POST-ROUTE
+
+         Group  No. Clocks  No. Clock Pairs  WNS(ps)   TNS(ps)  TNS Endpoints      
+   -----------  ----------  ---------------  -------   -------  -------------      
+    <UDEF_clk>           1                1   -15460  -5513803            891      
+
+
+
+
+Clocks
+======
+
+            Clock    Clock net        Group  Constrained Period(ps)      Waveform(ps)   Achievable Period(ps)  Achievable Frequency(MHz)
+   --------------  -----------  -----------  ----------------------  -----------------  ---------------------  -------------------------
+              clk          clk   <UDEF_clk>           (auto) 2000            (0,1000)                  17459                     57.277 
+
+
+
+
+Clock Relationships
+===================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+              clk             clk          <UDEF_clk>          891      -15460   -5513803            891
+
+
+
+
+Timing Details for Clock Pair clk and clk
+=========================================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+              clk             clk          <UDEF_clk>          891      -15460   -5513803            891
+
+Path 19:
+   Slack (not met):                        -15460ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2316ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4166ps
+   - Propagation time:                      17335ps (55.8% logic, 44.2% route, logic stage 8)
+   - Delay of the launching clock:           2291ps
+   = Slack:                                -15460ps
+
+   Instance/Pin or Net Name                                                         Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                  
+   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                              CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                        
+   clk                                                                              Clock net     2          (fanout=2527)       2291                     -                                                                                                                                                        
+   RBB_71/CLK                                                                       RBB_6L       71    [TILE 0 0, RBB 1 2]          -     r            2291                                                                                                                                                        
+   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_71/DQ                                                                        RBB_6L       71    [TILE 0 0, RBB 1 2]        800     r            3091     {inst440: controller.core.state_FDRE_Q (FDRE,site=dff)}                                                                                            
+   controller.core.state[2]                                                         Net         162             (fanout=9)       1465                     -                                                                                                                                                        
+   RBB_49/A1                                                                        RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            4556                                                                                                                                                        
+   RBB_49/AMUX                                                                      RBB_6L       49    [TILE 0 0, RBB 1 4]        813     r            5369     {inst358: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_O (LUT,site=aluto)}                                                                   
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2[2]                                 Net         235             (fanout=3)        575                     -                                                                                                                                                        
+   RBB_49/B2                                                                        RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            5944                                                                                                                                                        
+   RBB_49/BMUX                                                                      RBB_6L       49    [TILE 0 0, RBB 1 4]        626     r            6570     {inst355: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1 (LUT,site=bluto)}                                                                  
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1_O[1]                       Net         234             (fanout=6)        617                     -                                                                                                                                                        
+   RBB_49/C5                                                                        RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            7187                                                                                                                                                        
+   RBB_49/DMUX                                                                      RBB_6L       49    [TILE 0 0, RBB 1 4]       1403     r            8590     {inst367: controller.core.read_addr_LUT5_O_I4_CARRY4_O (CARRY4)}                                                                                   
+   controller.core.read_addr_LUT5_O_I4[4]                                           Net         219             (fanout=1)       1321                     -                                                                                                                                                        
+   RBB_74/D4                                                                        RBB_6L       74    [TILE 0 0, RBB 4 8]          -     r            9911                                                                                                                                                        
+   RBB_74/D                                                                         RBB_6L       74    [TILE 0 0, RBB 4 8]       1016     r           10927     {inst361: controller.core.read_addr_LUT5_O (LUT,site=dlut)}                                                                                        
+   controller.core.read_addr[3]                                                     Net         248            (fanout=32)       1889                     -                                                                                                                                                        
+   RBB_65/C4                                                                        RBB_6L       65  [TILE 0 0, RBB 10 24]          -     r           12816                                                                                                                                                        
+   RBB_65/BMUX                                                                      RBB_6L       65  [TILE 0 0, RBB 10 24]       1677     r           14493     {inst345: controller.core.ram.0.3.genblk1.genblk1[0].genblk1.slice (RAM_SRL,site=muxf8,muxf7a,muxf7b,alut,aluto,blut,bluto,clut,cluto,dlut,dluto)} 
+   controller.stored_parameter[6]                                                   Net          49             (fanout=2)        631                     -                                                                                                                                                        
+   RBB_67/D1                                                                        RBB_6L       67   [TILE 0 0, RBB 7 24]          -     r           15124                                                                                                                                                        
+   RBB_67/D                                                                         RBB_6L       67   [TILE 0 0, RBB 7 24]       1008     r           16132     {inst311: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT3_O_I2_LUT5_O_I2_LUT4_O (LUT,site=dlut)}                                     
+   controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT3_O_I2_LUT5_O_I2[3]  Net         272             (fanout=1)        635                     -                                                                                                                                                        
+   RBB_67/C3                                                                        RBB_6L       67   [TILE 0 0, RBB 7 24]          -     r           16767                                                                                                                                                        
+   RBB_67/C                                                                         RBB_6L       67   [TILE 0 0, RBB 7 24]       1065     r           17832     {inst310: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT3_O_I2_LUT5_O (LUT,site=clut)}                                               
+   controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT3_O_I2[2]            Net         273             (fanout=1)        525                     -                                                                                                                                                        
+   RBB_67/B3                                                                        RBB_6L       67   [TILE 0 0, RBB 7 24]          -     r           18357     {inst309: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT3_O (LUT,site=blut)} {inst495: controller.tx_FDRE_Q_1 (FDRE,site=bff)}       
+   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_67/CLK                                                                       RBB_6L       67   [TILE 0 0, RBB 7 24]       1269     r           19626                                                                                                                                                        
+   clk                                                                              Clock net     2          (fanout=2527)      -2316                     -                                                                                                                                                        
+   clk                                                                              CLOCK-PORT    -                      -    capture     r           17310                                                                                                                                                        
+   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Path 21:
+   Slack (not met):                        -14754ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2332ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4182ps
+   - Propagation time:                      16645ps (51.1% logic, 48.9% route, logic stage 7)
+   - Delay of the launching clock:           2291ps
+   = Slack:                                -14754ps
+
+   Instance/Pin or Net Name                                                 Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                  
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                      CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                        
+   clk                                                                      Clock net     2          (fanout=2527)       2291                     -                                                                                                                                                        
+   RBB_71/CLK                                                               RBB_6L       71    [TILE 0 0, RBB 1 2]          -     r            2291                                                                                                                                                        
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_71/DQ                                                                RBB_6L       71    [TILE 0 0, RBB 1 2]        800     r            3091     {inst440: controller.core.state_FDRE_Q (FDRE,site=dff)}                                                                                            
+   controller.core.state[2]                                                 Net         162             (fanout=9)       1465                     -                                                                                                                                                        
+   RBB_49/A1                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            4556                                                                                                                                                        
+   RBB_49/AMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]        813     r            5369     {inst358: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_O (LUT,site=aluto)}                                                                   
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2[2]                         Net         235             (fanout=3)        575                     -                                                                                                                                                        
+   RBB_49/B2                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            5944                                                                                                                                                        
+   RBB_49/BMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]        626     r            6570     {inst355: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1 (LUT,site=bluto)}                                                                  
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1_O[1]               Net         234             (fanout=6)        617                     -                                                                                                                                                        
+   RBB_49/C5                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            7187                                                                                                                                                        
+   RBB_49/DMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]       1403     r            8590     {inst367: controller.core.read_addr_LUT5_O_I4_CARRY4_O (CARRY4)}                                                                                   
+   controller.core.read_addr_LUT5_O_I4[4]                                   Net         219             (fanout=1)       1321                     -                                                                                                                                                        
+   RBB_74/D4                                                                RBB_6L       74    [TILE 0 0, RBB 4 8]          -     r            9911                                                                                                                                                        
+   RBB_74/D                                                                 RBB_6L       74    [TILE 0 0, RBB 4 8]       1016     r           10927     {inst361: controller.core.read_addr_LUT5_O (LUT,site=dlut)}                                                                                        
+   controller.core.read_addr[3]                                             Net         248            (fanout=32)       2558                     -                                                                                                                                                        
+   RBB_63/C4                                                                RBB_6L       63  [TILE 0 0, RBB 22 22]          -     r           13485                                                                                                                                                        
+   RBB_63/BMUX                                                              RBB_6L       63  [TILE 0 0, RBB 22 22]       1677     r           15162     {inst343: controller.core.ram.0.2.genblk1.genblk1[0].genblk1.slice (RAM_SRL,site=muxf8,muxf7a,muxf7b,alut,aluto,blut,bluto,clut,cluto,dlut,dluto)} 
+   controller.stored_parameter[4]                                           Net          47             (fanout=3)        973                     -                                                                                                                                                        
+   RBB_77/D1                                                                RBB_6L       77  [TILE 0 0, RBB 25 22]          -     r           16135                                                                                                                                                        
+   RBB_77/D                                                                 RBB_6L       77  [TILE 0 0, RBB 25 22]       1062     r           17197     {inst320: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT4_O_2_I2_LUT6_O (LUT,site=dlut,dluto)}                                       
+   controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT4_O_2_I2[2]  Net         266             (fanout=1)        635                     -                                                                                                                                                        
+   RBB_77/C3                                                                RBB_6L       77  [TILE 0 0, RBB 25 22]          -     r           17832     {inst319: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT4_O_2 (LUT,site=clut)} {inst497: controller.tx_FDRE_Q_3 (FDRE,site=cff)}     
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_77/CLK                                                               RBB_6L       77  [TILE 0 0, RBB 25 22]       1104     r           18936                                                                                                                                                        
+   clk                                                                      Clock net     2          (fanout=2527)      -2332                     -                                                                                                                                                        
+   clk                                                                      CLOCK-PORT    -                      -    capture     r           16604                                                                                                                                                        
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Path 22:
+   Slack (not met):                        -14749ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2345ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4195ps
+   - Propagation time:                      16653ps (51.0% logic, 49.0% route, logic stage 7)
+   - Delay of the launching clock:           2291ps
+   = Slack:                                -14749ps
+
+   Instance/Pin or Net Name                                                 Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                  
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                      CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                        
+   clk                                                                      Clock net     2          (fanout=2527)       2291                     -                                                                                                                                                        
+   RBB_71/CLK                                                               RBB_6L       71    [TILE 0 0, RBB 1 2]          -     r            2291                                                                                                                                                        
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_71/DQ                                                                RBB_6L       71    [TILE 0 0, RBB 1 2]        800     r            3091     {inst440: controller.core.state_FDRE_Q (FDRE,site=dff)}                                                                                            
+   controller.core.state[2]                                                 Net         162             (fanout=9)       1465                     -                                                                                                                                                        
+   RBB_49/A1                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            4556                                                                                                                                                        
+   RBB_49/AMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]        813     r            5369     {inst358: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_O (LUT,site=aluto)}                                                                   
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2[2]                         Net         235             (fanout=3)        575                     -                                                                                                                                                        
+   RBB_49/B2                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            5944                                                                                                                                                        
+   RBB_49/BMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]        626     r            6570     {inst355: controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1 (LUT,site=bluto)}                                                                  
+   controller.core.read_addr_LUT3_O_I1_LUT3_O_I2_LUT2_I1_O[1]               Net         234             (fanout=6)        617                     -                                                                                                                                                        
+   RBB_49/C5                                                                RBB_6L       49    [TILE 0 0, RBB 1 4]          -     r            7187                                                                                                                                                        
+   RBB_49/DMUX                                                              RBB_6L       49    [TILE 0 0, RBB 1 4]       1403     r            8590     {inst367: controller.core.read_addr_LUT5_O_I4_CARRY4_O (CARRY4)}                                                                                   
+   controller.core.read_addr_LUT5_O_I4[4]                                   Net         219             (fanout=1)       1321                     -                                                                                                                                                        
+   RBB_74/D4                                                                RBB_6L       74    [TILE 0 0, RBB 4 8]          -     r            9911                                                                                                                                                        
+   RBB_74/D                                                                 RBB_6L       74    [TILE 0 0, RBB 4 8]       1016     r           10927     {inst361: controller.core.read_addr_LUT5_O (LUT,site=dlut)}                                                                                        
+   controller.core.read_addr[3]                                             Net         248            (fanout=32)       1850                     -                                                                                                                                                        
+   RBB_66/C4                                                                RBB_6L       66  [TILE 0 0, RBB 13 24]          -     r           12777                                                                                                                                                        
+   RBB_66/BMUX                                                              RBB_6L       66  [TILE 0 0, RBB 13 24]       1688     r           14465     {inst346: controller.core.ram.0.3.genblk1.genblk1[1].genblk1.slice (RAM_SRL,site=muxf8,muxf7a,muxf7b,alut,aluto,blut,bluto,clut,cluto,dlut,dluto)} 
+   controller.stored_parameter[7]                                           Net          50             (fanout=2)       1697                     -                                                                                                                                                        
+   RBB_78/A1                                                                RBB_6L       78   [TILE 0 0, RBB 1 22]          -     r           16162                                                                                                                                                        
+   RBB_78/A                                                                 RBB_6L       78   [TILE 0 0, RBB 1 22]        853     r           17015     {inst327: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT5_O_1_I2_LUT4_O (LUT,site=alut)}                                             
+   controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT5_O_1_I2[2]  Net         262             (fanout=1)        632                     -                                                                                                                                                        
+   RBB_78/C2                                                                RBB_6L       78   [TILE 0 0, RBB 1 22]          -     r           17647     {inst324: controller.core.prediction_LUT6_I3_O_LUT6_I4_O_LUT4_I2_O_LUT5_O_1 (LUT,site=clut)} {inst494: controller.tx_FDRE_Q (FDRE,site=cff)}       
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_78/CLK                                                               RBB_6L       78   [TILE 0 0, RBB 1 22]       1297     r           18944                                                                                                                                                        
+   clk                                                                      Clock net     2          (fanout=2527)      -2345                     -                                                                                                                                                        
+   clk                                                                      CLOCK-PORT    -                      -    capture     r           16599                                                                                                                                                        
+   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+

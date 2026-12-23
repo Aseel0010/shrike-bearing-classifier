@@ -1,0 +1,25 @@
+identical PNR_IO.log 86ef9f4d4288a67d2994945799d0507995c749931426af4365ee264548c93641
+identical PNR_ROUTE.log dd9dddefc62b79706e23ab6780cfd5eaa99104c94169936a954cf81b80634928
+identical PNR_TIMING.log a144bc07757e5ab0b766740a96b88cd5d9f3b398c076e440d7af6a3677987651
+identical PNR_PLACER_TIMING.log 3dfd02a5fc36c0f9b09ebf579bc8a0047dcf530dc8672e3e1ef7bb4fccbbd302
+identical clock_tree.txt 27b1edfe814da2223efc86adb51cccd00a767411b7ac79dd0b74bd174e2721b8
+control.bin 4b4360ae09aaf530b1116071e517e27f043d44ed26ea8272c5ac26e40cbcaea8
+EDIF 0cd4eac1321396c7326b4c6155987d7d7ca306ff72fee60f7827268117e5a3d5
+38 controller.core.output_layer_LUT3_I0_5_O_LUT5_O_I4_LUT3_I2_O_LUT5_O_I4_LUT5_I4_O_LUT2_O_I1_LUT2_I1_O_CARRY4_S_CO_CARRY4_CI DI=[306, 635, 669, -1] S=[306, 302, 633, 634]
+45 controller.core.param_addr_LUT4_O_I3_CARRY4_O_CI_CARRY4_CO DI=[272, 273, 188, 189] S=[272, 273, 996, 274]
+46 controller.core.param_addr_LUT4_O_I3_CARRY4_O DI=[264, 190, 0, 0] S=[264, 997, 0, 0]
+Check! Non-static special route net 306 not found for inst 38, port 0, x=10, y=7!
+Check! Non-static special route net 272 not found for inst 45, port 0, x=12, y=25!
+Check! Non-static special route net 273 not found for inst 45, port 1, x=12, y=25!
+Check! Non-static special route net 264 not found for inst 46, port 0, x=12, y=30!
+carryfix.bin 3932f7407d7b9b2b568424c6c616aa9df958ebaa2a63dde8bb977af888573cd1
+EDIF 044cba9c9450a2791dd405cb5d6c27332d2a760f118e956490a1aaf7797c1d24
+38 controller.core.output_layer_LUT3_I0_5_O_LUT5_O_I4_LUT3_I2_O_LUT5_O_I4_LUT5_I4_O_LUT2_O_I1_LUT2_I1_O_CARRY4_S_CO_CARRY4_CI DI=[0, 635, 669, -1] S=[306, 302, 633, 634]
+45 controller.core.param_addr_LUT4_O_I3_CARRY4_O_CI_CARRY4_CO DI=[272, 273, 188, 189] S=[272, 273, 996, 274]
+46 controller.core.param_addr_LUT4_O_I3_CARRY4_O DI=[264, 190, 0, 0] S=[264, 997, 0, 0]
+Check! Non-static special route net 272 not found for inst 45, port 0, x=12, y=25!
+Check! Non-static special route net 273 not found for inst 45, port 1, x=12, y=25!
+Check! Non-static special route net 264 not found for inst 46, port 0, x=12, y=30!
+byte 13461 (zero based) a6 -> ae
+byte 13593 (zero based) a2 -> aa
+byte 13637 (zero based) a2 -> aa
