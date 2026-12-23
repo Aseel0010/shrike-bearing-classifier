@@ -66,6 +66,27 @@ static bool measure(const char *name,inference run,int batch,uint32_t baud) {
     return true;
 }
 
+// Configuration sequence per Vicharak ShrikeFlash, outside timed calls.
+extern const unsigned char image[], image_end[];
+static void configure_fpga(void) {
+    gpio_init(13);
+    gpio_init(12);
+    gpio_put(1,0);
+    gpio_set_dir(13,GPIO_OUT);
+    gpio_set_dir(12,GPIO_OUT);
+    sleep_ms(100);
+    gpio_put(13,1);
+    gpio_put(12,1);
+    sleep_ms(600);
+    gpio_put(1,1);
+    sleep_ms(2);
+    spi_set_baudrate(spi0,1600000);
+    gpio_put(1,0);
+    spi_write_blocking(spi0,image,image_end-image);
+    gpio_put(1,1);
+    sleep_ms(100);
+}
+
 int main(void) {
     stdio_init_all();
     while (!stdio_usb_connected()) sleep_ms(20);
@@ -77,11 +98,15 @@ int main(void) {
     spi_set_format(spi0,8,SPI_CPOL_0,SPI_CPHA_0,SPI_MSB_FIRST);
     gpio_set_function(0,GPIO_FUNC_SPI); gpio_set_function(2,GPIO_FUNC_SPI);
     gpio_set_function(3,GPIO_FUNC_SPI);
+    puts("Configuring embedded p11_fp16.bin");
+    configure_fpga();
     sleep_ms(10); gpio_put(14,1); sleep_ms(10);
     const uint rates[]={10000,100000,500000,1000000,2000000};
     for (unsigned r=0;r<sizeof(rates)/sizeof(rates[0]);r++) {
         uint actual=spi_set_baudrate(spi0,rates[r]);
-        if (transfer(0x8a,0)!=0xb1) {puts("FAIL image ID");return 1;}
+        unsigned id=transfer(0x8a,0);
+        printf("SPI %u ID 0x%02x expected 0xb1\n",actual,id);
+        if (id!=0xb1) {puts("FAIL image ID");return 1;}
         for (unsigned i=0;i<sizeof(params);i++) transfer(i,params[i]);
         for (unsigned i=0;i<sizeof(params);i++) {
             transfer(0x78,i);
@@ -91,4 +116,6 @@ int main(void) {
             return 1;
     }
     puts("BENCH PASS");
+    stdio_flush();
+    while (true) sleep_ms(100);
 }

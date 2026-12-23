@@ -7,7 +7,7 @@
    print("p14_vectors.bin", digest("p14_vectors.bin"))
    ```
 3. Select and copy the shell text from the run command through both hashes. Save it on the computer as phase14-board.txt. Include any error lines. The expected passing output contains 240/240 exact score pairs, confusion matrix [66, 14, 49, 111], 177/240 correct labels and HARDWARE PASS.
-4. After the successful run, keep USB power connected. From the Thonny shell run `import machine; machine.bootloader()`. Close Thonny. Copy bench/shrike_benchmark_ram.uf2 onto the RPI-RP2 USB drive. This SRAM image contains the native benchmark, parameters and vectors. The FPGA must retain its Phase 11 configuration through the handoff.
+4. After the successful run, keep USB power connected. From the Thonny shell run `import machine; machine.bootloader()`. Close Thonny. Copy bench/shrike_selfload_v3.uf2 onto the RPI-RP2 USB drive. This SRAM image contains the native benchmark, parameters and vectors. The firmware programs the embedded Phase 11 image before the SPI sweep.
 5. From the local repository root in a Linux terminal, run:
    ```bash
    set -o pipefail

@@ -1,0 +1,20 @@
+sys_hz 125000000
+cpu batch 1 baud 0 total_us 614 correct 240
+cpu batch 16 baud 0 total_us 575 correct 240
+Configuring embedded p11_fp16.bin
+SPI 10172 ID 0xb1 expected 0xb1
+fpga batch 1 baud 10172 total_us 6275489 correct 240
+fpga batch 16 baud 10172 total_us 6275549 correct 240
+SPI 122070 ID 0xb1 expected 0xb1
+fpga batch 1 baud 122070 total_us 509029 correct 240
+fpga batch 16 baud 122070 total_us 509253 correct 240
+SPI 500000 ID 0xb1 expected 0xb1
+fpga batch 1 baud 500000 total_us 137761 correct 240
+fpga batch 16 baud 500000 total_us 137793 correct 240
+SPI 992063 ID 0xb1 expected 0xb1
+fpga batch 1 baud 992063 total_us 80641 correct 240
+fpga batch 16 baud 992063 total_us 80665 correct 240
+SPI 1953125 ID 0xb1 expected 0xb1
+fpga batch 1 baud 1953125 total_us 54001 correct 240
+fpga batch 16 baud 1953125 total_us 54016 correct 240
+Capture timed out before BENCH PASS

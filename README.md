@@ -75,7 +75,15 @@ Expected: RAM readback and 480 reference score pairs pass for the included Phase
 
 **Phase 14 on the board** — In Thonny, select the Shrike MicroPython interpreter. Upload board/p11_fp16.bin and board/p14_vectors.bin to the device root. Open board/validate_features.py on the computer and press F5. The validator verifies both hashes, programs the FPGA, reads back parameter RAM and checks the 240 score pairs. HARDWARE PASS describes agreement with the reference.
 
-**Benchmark** — The [captured MicroPython run](evidence/micropython-benchmark.png) compares the earlier carryfix image against interpreted CPU inference. The [native C benchmark](bench/main.c) uses Phase 14 parameters. Configure the FPGA with p11_fp16.bin, enter the RP2040 bootloader with machine.bootloader(), copy bench/shrike_benchmark_ram.uf2 onto RPI-RP2 with power maintained, close Thonny and run python3 bench/capture.py on Linux with pyserial installed. The program checks both scores before reporting results. A normal power cycle returns to MicroPython. Native timings require a board transcript.
+### Native C versus FPGA round trip
+
+![Single-call latency versus SPI clock](docs/latency.svg)
+
+**Verified rows, incomplete capture.** At 125 MHz the RP2040 averaged 2.56 µs per native call. The fastest FPGA round trip averaged 225.00 µs at an SDK-reported 1,953,125 Hz, taking 88 times as long (54,001 / 614). Both paths used the same precomputed inputs. Each of the 12 rows checked 240 score pairs. The host timed out before receiving BENCH PASS. [Raw v2 output](evidence/native-benchmark-v2.txt)
+
+The FPGA path includes four input writes, start, polling and eight score reads. Even one poll requires 14 frames × 16 bits, or 114.69 µs on the wire at the fastest setting. The driver also waits around chip select. Grouping 16 sequential calls gave 225.07 µs per FPGA call and 2.40 µs for C. The grouping amortizes timer reads while preserving every SPI transaction. [Timing loop](bench/main.c)
+
+The v3 SRAM image adds a USB flush and keeps the firmware running after the last line. Its completion marker awaits board confirmation. [Earlier MicroPython comparison on carryfix](evidence/micropython-benchmark.png)
 
 Recorded data originates from the [Paderborn Bearing DataCenter](https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter). The board fixture contains precomputed features and expected scores.
 
